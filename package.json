@@ -1,0 +1,52 @@
+{
+  "name": "steamdeck-launcher",
+  "version": "1.0.0",
+  "description": "Steam Deck-like desktop launcher for Windows",
+  "main": "main.js",
+  "author": "serev",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.serev.steamdeck-launcher",
+    "productName": "Deck Launcher",
+    "copyright": "Copyright 2025",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Deck Launcher"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "node_modules/**/*",
+      "!node_modules/electron/**/*",
+      "!node_modules/electron-builder/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.0.0",
+    "electron": "^28.3.3",
+    "electron-builder": "^26.8.1"
+  }
+}

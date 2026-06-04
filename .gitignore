@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-pkg/
+release/
+Deck-Launcher*/
+*.zip
+*.rar
+*.log
+package-lock.json
